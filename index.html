@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AssetAlign: Get Started</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1F33;--navy2:#162B45;--navy3:#1E3A57;--cream:#F8F5EF;--gold:#F5A623;--gold2:#E8C56A;--copper:#C9843A;--deep:#9A5B12;--ink:#14213D;--muted:#4A5568;--soft:#BFC9D6;--line:#E3DCCF;--white:#fff;--green:#2F8F5B;--greenbg:#E6F4EC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.45;-webkit-text-size-adjust:100%;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.proto{background:var(--navy);color:var(--soft);font-size:11px;text-align:center;padding:5px 10px;letter-spacing:.5px}
+
+/* ============ ONBOARDING ============ */
+#ob{min-height:100vh;padding:22px 16px 48px}
+.ob-wrap{max-width:480px;margin:0 auto}
+.ob-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--navy)}
+.logo span{color:var(--copper)}
+.back{background:none;border:0;font-size:14px;color:var(--muted);padding:6px 0}
+.back[hidden]{display:block;visibility:hidden}
+.bar{display:flex;gap:4px;margin-bottom:6px}
+.bar i{flex:1;height:4px;border-radius:3px;background:#E2DACB;transition:background .3s}
+.bar i.on{background:var(--gold)}
+.blabel{font-size:12px;color:var(--muted);margin-bottom:14px;letter-spacing:.3px}
+.card{background:var(--white);border-radius:22px;padding:26px 22px;box-shadow:0 10px 30px rgba(13,31,51,.07);border:1px solid #EEE7DA}
+.scr{display:none}
+.scr.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eb{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--deep);margin-bottom:10px}
+.h{font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:1.15;color:var(--navy)}
+.h.sm{font-size:23px}
+.sub{font-size:15px;color:var(--muted);margin-top:10px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:16px;font-weight:700;margin-top:20px;transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--navy);color:var(--cream)}
+.btn-g{background:var(--gold);color:var(--navy)}
+.btn-o{background:transparent;border:1.5px solid var(--line);color:var(--navy);margin-top:10px}
+.btn-t{background:none;color:var(--muted);font-weight:500;font-size:14px;margin-top:8px;padding:10px}
+.avail{display:flex;align-items:center;gap:8px;background:#F4EFE4;border-radius:999px;padding:6px 12px 6px 6px;font-size:12.5px;color:var(--ink);margin-bottom:18px;width:max-content;max-width:100%}
+.avail b{width:20px;height:20px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-size:11px;color:var(--navy);flex-shrink:0}
+.ded{display:grid;gap:10px;margin-top:20px}
+.ded div{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border-radius:14px;padding:12px 14px}
+.ded .n{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700;color:var(--copper);line-height:1;width:18px}
+.ded b{display:block;font-size:15px;color:var(--navy)}
+.ded span{font-size:13px;color:var(--muted)}
+.ded .hl{background:var(--navy)}
+.ded .hl b{color:var(--gold)}.ded .hl span{color:var(--soft)}.ded .hl .n{color:var(--gold)}
+.fine{font-size:11px;color:#8A93A3;margin-top:14px;line-height:1.5}
+
+.field{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #F0EADF;font-size:14px;gap:10px}
+.field label{color:var(--muted)}
+.field .v{font-weight:700;color:var(--navy);text-align:right}
+.field input{font:inherit;font-weight:700;color:var(--navy);border:1.5px solid var(--gold);border-radius:8px;padding:6px 8px;text-align:right;width:58%;background:#FFFBF2}
+.finch{background:#F4EFE4;border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--muted);margin-top:14px}
+
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.dc{position:relative;text-align:left;background:var(--white);border:2px solid var(--line);border-radius:16px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:6px;transition:all .2s;min-height:112px}
+.dc .ic{font-size:22px;line-height:1}
+.dc b{font-size:14.5px;line-height:1.2;color:var(--navy)}
+.dc small{font-size:12px;color:var(--muted);line-height:1.3}
+.dc .ck{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:transparent;transition:all .2s}
+.dc.sel{border-color:var(--gold);background:#FFFBF2}
+.dc.sel .ck{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.dc.should{border-style:dashed}
+.dc.should.sel{border-style:solid;border-color:var(--green);background:#F1F9F4}
+.dc.should.sel .ck{background:var(--green);border-color:var(--green);color:#fff}
+.note{margin-top:14px;font-size:13.5px;color:var(--ink);background:var(--cream);border-radius:12px;padding:11px 13px;min-height:44px}
+.note b{color:var(--deep)}
+
+.q{margin-top:20px}
+.q p{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:9px 14px;font-size:14px;transition:all .15s}
+.chip.on{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.how div{background:var(--cream);border-radius:14px;padding:12px 10px;text-align:center}
+.how .serif{font-size:20px;font-weight:700;color:var(--copper)}
+.how b{display:block;font-size:14px;color:var(--navy);margin-top:2px}
+.how span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block;margin-top:3px}
+.how .g{background:var(--navy)}.how .g b{color:var(--gold)}.how .g span{color:var(--soft)}.how .g .serif{color:var(--gold)}
+.calc{background:var(--navy);border-radius:18px;padding:18px;margin-top:18px;color:var(--cream)}
+.calc .row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--soft);margin-bottom:8px}
+.calc .row b{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:var(--cream)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:#2C4668;outline:none;margin-bottom:16px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--gold);border:3px solid var(--navy);box-shadow:0 0 0 2px var(--gold);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--gold);border:3px solid var(--navy);cursor:pointer}
+.bars{display:grid;gap:12px;margin-top:4px}
+.bl{font-size:13px;color:var(--soft);display:flex;justify-content:space-between;margin-bottom:5px}
+.bl b{color:var(--cream);font-size:15px}
+.bt{height:14px;border-radius:8px;background:#2C4668;overflow:hidden}
+.bt i{display:block;height:100%;border-radius:8px;transition:width .4s ease}
+.big{text-align:center;margin-top:16px;padding-top:14px;border-top:1px solid #2C4668}
+.big .serif{font-size:38px;font-weight:700;color:var(--gold);line-height:1}
+.big p{font-size:13px;color:var(--soft);margin-top:6px}
+
+.spin{width:56px;height:56px;border-radius:50%;border:4px solid #EEE7DA;border-top-color:var(--gold);margin:10px auto 18px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.steps{display:grid;gap:10px;margin-top:18px}
+.st{display:flex;gap:10px;align-items:center;font-size:14px;color:#A0A7B3;transition:color .3s}
+.st i{width:22px;height:22px;border-radius:50%;border:2px solid #E2DACB;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;flex-shrink:0;transition:all .3s}
+.st.done{color:var(--ink)}
+.st.done i{background:var(--green);border-color:var(--green);color:#fff}
+
+.plan{display:grid;gap:10px;margin-top:16px}
+.pi{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.pi .num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:13px;flex-shrink:0}
+.pi b{display:block;font-size:14.5px;color:var(--navy)}
+.pi small{font-size:12px;color:var(--muted)}
+.earn{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--green);background:var(--greenbg);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.pi.first{border-color:var(--gold);background:#FFFBF2}
+.bonus{display:flex;align-items:center;justify-content:space-between;background:var(--navy);color:var(--cream);border-radius:16px;padding:14px 16px;margin-top:16px}
+.bonus .serif{font-size:26px;font-weight:700;color:var(--gold)}
+.bonus small{color:var(--soft);font-size:12px;display:block}
+
+/* ============ DASHBOARD ============ */
+#dash{display:none;min-height:100vh}
+.nav{position:sticky;top:0;z-index:40;background:var(--navy);color:var(--cream)}
+.nav .in{max-width:1180px;margin:0 auto;padding:0 18px;height:58px;display:flex;align-items:center;gap:20px}
+.nav .logo{color:var(--cream)}
+.nav .links{display:flex;gap:18px;font-size:14px;color:var(--soft)}
+.nav .links a{color:inherit;text-decoration:none}
+.nav .links a.on{color:var(--cream);font-weight:700}
+.cpill{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy);border:0;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;transition:transform .2s}
+.cpill.pop{transform:scale(1.15)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--navy3);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--gold)}
+@media(max-width:760px){.nav .links{display:none}}
+.main{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
+.greet{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:18px}
+.greet h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,4vw,36px);color:var(--navy);line-height:1.1}
+.greet p{color:var(--muted);font-size:15px;margin-top:4px}
+.engine{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--deep)}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:960px){.grid{grid-template-columns:1.55fr 1fr}}
+.panel{background:var(--white);border:1px solid #EEE7DA;border-radius:20px;padding:20px;box-shadow:0 6px 20px rgba(13,31,51,.05)}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.ph h2{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:var(--navy)}
+.ph small{font-size:13px;color:var(--muted)}
+.next{background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 100%);color:var(--cream);border:0}
+.next .tag{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.next h3{font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,3vw,28px);line-height:1.15;margin-top:8px}
+.next p{color:var(--soft);font-size:15px;margin-top:8px;max-width:52ch}
+.next .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.next .acts .btn{width:auto;margin:0;padding:13px 22px;font-size:15px}
+.next .earn{margin:0;background:rgba(47,143,91,.2);color:#8EE0B0}
+.why{font-size:12.5px;color:var(--soft);margin-top:12px;opacity:.85}
+.dlist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.dlist{grid-template-columns:repeat(4,1fr)}}
+.dt{text-align:left;border:1.5px solid var(--line);background:var(--white);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:5px;transition:all .15s;min-height:104px}
+.dt:hover{border-color:var(--gold)}
+.dt .ic{font-size:20px}
+.dt b{font-size:13.5px;color:var(--navy);line-height:1.2}
+.dt .s{font-size:11.5px;font-weight:700;margin-top:auto}
+.dt .s.done{color:var(--green)}
+.dt .s.go{color:var(--deep)}
+.dt.isdone{background:#F1F9F4;border-color:#CBE8D6}
+.glab{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
+.glab:first-of-type{margin-top:0}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.prog .t{flex:1;height:8px;border-radius:6px;background:#EFE9DD;overflow:hidden;min-width:80px}
+.prog .t i{display:block;height:100%;background:linear-gradient(90deg,var(--copper),var(--gold));transition:width .5s}
+.cbal{font-family:'Playfair Display',Georgia,serif;font-size:44px;font-weight:700;color:var(--navy);line-height:1}
+.cbal small{font-family:'DM Sans',Arial,sans-serif;font-size:14px;color:var(--muted);font-weight:500}
+.proj{background:var(--cream);border-radius:14px;padding:14px;margin-top:14px}
+.proj .serif{font-size:28px;font-weight:700;color:var(--deep)}
+.proj p{font-size:13px;color:var(--muted)}
+.proj .tog{display:flex;gap:6px;margin-top:10px}
+.proj .tog button{flex:1;border:1.5px solid var(--line);background:var(--white);border-radius:10px;padding:8px;font-size:12.5px;font-weight:700}
+.proj .tog button.on{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+.hist{margin-top:12px;display:grid;gap:6px;max-height:150px;overflow:auto}
+.hist div{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid #F3EEE4}
+.hist b{color:var(--green)}
+.cw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.cw div{background:var(--cream);border-radius:10px;padding:9px;text-align:center;font-size:11.5px;color:var(--muted)}
+.cw b{display:block;color:var(--navy);font-size:13px}
+.mkt{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.mc{border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--white);text-align:left}
+.mc .cat{font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--deep)}
+.mc b{font-size:15px;color:var(--navy)}
+.mc small{font-size:12.5px;color:var(--muted)}
+.mc .earn{margin:4px 0 0;align-self:flex-start}
+.mc.pick{border-color:var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tile{border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:12px;color:var(--muted);background:var(--white)}
+.tile b{display:block;font-size:13px;color:var(--navy)}
+.tile.add{border-style:dashed;display:grid;place-items:center;font-weight:700;color:var(--deep)}
+.adv{display:flex;gap:12px;align-items:center}
+.adv .ph2{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--navy3),var(--copper));flex-shrink:0}
+.adv b{display:block;color:var(--navy)}
+.adv small{color:var(--muted);font-size:12.5px}
+.disc{font-size:11px;color:#8A93A3;margin-top:28px;line-height:1.55;max-width:100ch}
+.col{display:grid;gap:18px;align-content:start}
+
+/* modal */
+.mb{position:fixed;inset:0;background:rgba(13,31,51,.55);z-index:200;display:none;align-items:flex-end;justify-content:center;padding:0}
+.mb.on{display:flex}
+@media(min-width:600px){.mb{align-items:center;padding:20px}}
+.md{background:var(--white);width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:24px 22px 26px;max-height:90vh;overflow:auto;animation:in .3s ease}
+@media(min-width:600px){.md{border-radius:22px}}
+.md .x{float:right;background:none;border:0;font-size:22px;color:var(--muted);line-height:1}
+.md label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+.md select,.md input[type=text]{width:100%;font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:11px;background:var(--white)}
+.md .chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F3EEE4;font-size:14px}
+.md .chk input{width:20px;height:20px;accent-color:var(--navy);margin-top:1px;flex-shrink:0}
+.md .demo{font-size:12px;color:var(--muted);background:var(--cream);border-radius:10px;padding:10px 12px;margin-top:14px}
+.ok{text-align:center;padding:10px 0}
+.ok .serif{font-size:46px;font-weight:700;color:var(--green)}
+
+/* toast + floaters */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);color:var(--cream);padding:12px 18px;border-radius:12px;font-size:14px;z-index:300;transition:transform .3s;max-width:90vw;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.fly{position:fixed;z-index:400;font-weight:700;color:var(--green);font-size:20px;pointer-events:none;animation:fly 1.1s ease forwards}
+@keyframes fly{to{transform:translateY(-60px);opacity:0}}
+
+/* tutorial */
+.tut-dim{position:fixed;inset:0;z-index:500;pointer-events:auto;display:none}
+.tut-ring{position:fixed;z-index:501;border-radius:18px;box-shadow:0 0 0 4px var(--gold),0 0 0 9999px rgba(13,31,51,.62);transition:all .35s ease;pointer-events:none;display:none}
+.tut{position:fixed;z-index:502;width:min(360px,calc(100vw - 24px));background:var(--white);border-radius:18px;padding:18px 18px 16px;box-shadow:0 20px 50px rgba(0,0,0,.3);display:none;transition:top .35s ease,left .35s ease}
+.tut .dots{display:flex;gap:5px;margin-bottom:10px}
+.tut .dots i{width:7px;height:7px;border-radius:50%;background:#E2DACB}
+.tut .dots i.on{background:var(--gold);width:18px;border-radius:4px}
+.tut h4{font-family:'Playfair Display',Georgia,serif;font-size:20px;color:var(--navy);line-height:1.2}
+.tut p{font-size:14px;color:var(--muted);margin-top:6px}
+.tut .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.tut .row button{border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px}
+.tut .nx{background:var(--navy);color:var(--cream)}
+.tut .sk{background:none;color:var(--muted);font-weight:500!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="proto">Prototype · illustrative data only</div>
+
+<!-- =================== ONBOARDING =================== -->
+<div id="ob">
+ <div class="ob-wrap">
+  <div class="ob-top">
+    <button class="back" id="backBtn" hidden onclick="back()">← Back</button>
+    <span class="logo">Asset<span>Align</span></span>
+    <span style="width:52px"></span>
+  </div>
+  <div class="bar" id="bar"></div>
+  <div class="blabel" id="blabel">Welcome</div>
+
+  <!-- S1 WELCOME -->
+  <div class="scr on" id="s1"><div class="card">
+    <div class="avail"><b>✓</b><span id="availTxt">Now available to you through your workplace</span></div>
+    <p class="eb">Your financial decision engine</p>
+    <h1 class="h">Get rewarded for the financial decisions you already make.</h1>
+    <p class="sub">Insurance, your mortgage, your plan, your family’s future. Make those decisions in one place, earn Align Credits for them, and watch your credits grow, because they’re invested.</p>
+    <div class="ded">
+      <div><span class="n">1</span><p><b>Decide</b><span>The choices you’d make anyway, all in one place</span></p></div>
+      <div><span class="n">2</span><p><b>Earn</b><span>Every decision you make here earns Align Credits</span></p></div>
+      <div class="hl"><span class="n">3</span><p><b>Grow</b><span>Your credits are invested, so they compound</span></p></div>
+    </div>
+    <button class="btn btn-g" onclick="go(2)">Get started · about 2 minutes →</button>
+    <p class="fine">Voluntary and free to use. Offered and administered by AssetAlign, not your employer. Your employer never sees your personal information.</p>
+  </div></div>
+
+  <!-- S2 VERIFY -->
+  <div class="scr" id="s2"><div class="card">
+    <h2 class="h sm">We already have the basics.</h2>
+    <p class="sub">Confirm these look right and you’re through the boring part.</p>
+    <div style="margin-top:12px" id="fields"></div>
+    <div class="finch">🔒 Pulled securely from your workplace records, so you don’t have to type it.</div>
+    <button class="btn btn-p" id="okBtn" onclick="go(3)">Looks right →</button>
+    <button class="btn btn-o" id="editBtn" onclick="editFields()">Something’s off</button>
+  </div></div>
+
+  <!-- S3 ALREADY DOING -->
+  <div class="scr" id="s3"><div class="card">
+    <p class="eb">Decisions you already make</p>
+    <h2 class="h sm">Which of these are part of your life today?</h2>
+    <p class="sub">Tap all that apply. Each one is a decision you’re already making, and each one can earn you credits.</p>
+    <div class="dgrid" id="gAlready"></div>
+    <p class="note" id="nAlready"></p>
+    <button class="btn btn-p" onclick="go(4)">Next →</button>
+  </div></div>
+
+  <!-- S4 SHOULD BE DOING -->
+  <div class="scr" id="s4"><div class="card">
+    <p class="eb">The ones most people put off</p>
+    <h2 class="h sm">Which of these have you already taken care of?</h2>
+    <p class="sub">Tap any you’ve done. No judgment: most people haven’t done all four.</p>
+    <div class="dgrid" id="gShould"></div>
+    <p class="note" id="nShould"></p>
+    <button class="btn btn-p" onclick="go(5)">Next →</button>
+  </div></div>
+
+  <!-- S5 QUICK QUESTIONS -->
+  <div class="scr" id="s5"><div class="card">
+    <p class="eb">A few quick questions</p>
+    <h2 class="h sm">So we put the right decision first.</h2>
+    <p class="sub">Skip anything you’d rather not answer.</p>
+    <div class="q"><p>Who’s in your household?</p><div class="chips" data-q="household"><button class="chip" data-v="single">Just me</button><button class="chip" data-v="partner">Me + partner</button><button class="chip" data-v="kids">Kids at home</button></div></div>
+    <div class="q" id="qRenew"><p>When does your car insurance renew?</p><div class="chips" data-q="renew"><button class="chip" data-v="soon">Next 3 months</button><button class="chip" data-v="mid">3–6 months</button><button class="chip" data-v="later">6+ months</button><button class="chip" data-v="unsure">Not sure</button></div></div>
+    <div class="q"><p>Roughly how much do you have saved and invested?</p><div class="chips" data-q="invested"><button class="chip" data-v="25000">Under $50K</button><button class="chip" data-v="150000">$50K–$250K</button><button class="chip" data-v="500000">$250K–$1M</button><button class="chip" data-v="1500000">$1M+</button></div></div>
+    <div class="q"><p>What’s the next big thing you’re working toward?</p><div class="chips" data-q="goal"><button class="chip" data-v="home">Buying a home</button><button class="chip" data-v="debt">Paying off debt</button><button class="chip" data-v="retire">Retirement</button><button class="chip" data-v="family">Protecting my family</button><button class="chip" data-v="grow">Growing my savings</button></div></div>
+    <button class="btn btn-p" onclick="go(6)">Next →</button>
+    <button class="btn btn-t" onclick="go(6)">Skip for now</button>
+  </div></div>
+
+  <!-- S6 REWARDS + CALCULATOR -->
+  <div class="scr" id="s6"><div class="card">
+    <p class="eb">How your rewards work</p>
+    <h2 class="h sm">Your credits don’t sit still. They’re invested.</h2>
+    <p class="sub">Every Align Credit is worth $1. You earn them for actions, like requoting your insurance or reviewing your beneficiaries, never for buying anything.</p>
+    <div class="how">
+      <div><span class="serif">+5–10</span><b>Each decision</b><span>Requote, rate check, review</span></div>
+      <div><span class="serif">Yearly</span><b>Relationships</b><span>Working with an advisor earns every year</span></div>
+      <div class="g"><span class="serif">8%</span><b>Invested</b><span>Credits grow in the market (illustrative)</span></div>
+    </div>
+    <div class="calc">
+      <div class="row"><span>If you work with an advisor on</span><b id="cAumV">$150,000</b></div>
+      <input type="range" id="cAum" min="0" max="1000" value="500" aria-label="Amount invested with an advisor">
+      <div class="row"><span>Over</span><b id="cYrsV">25 years</b></div>
+      <input type="range" id="cYrs" min="5" max="40" value="25" aria-label="Years">
+      <div class="bars">
+        <div><div class="bl"><span>Everyday decisions only</span><b id="cA">$0</b></div><div class="bt"><i id="cAb" style="background:var(--soft)"></i></div></div>
+        <div><div class="bl"><span>Everyday decisions + an advisor</span><b id="cB">$0</b></div><div class="bt"><i id="cBb" style="background:linear-gradient(90deg,var(--copper),var(--gold))"></i></div></div>
+      </div>
+      <div class="big"><div class="serif" id="cDiff">$0</div><p>more in your pocket from working with an advisor, in credits alone</p></div>
+    </div>
+    <p class="fine">Hypothetical illustration, not a guarantee. Assumes invested assets grow 7% a year, credits are invested and grow 8% a year, relationship credits are earned yearly on assets with an advisor in the Align Network, and everyday decisions earn about 100 credits a year. Actual results will vary. Working with an advisor is optional.</p>
+    <button class="btn btn-p" onclick="go(7)">Build my decision plan →</button>
+  </div></div>
+
+  <!-- S7 BUILDING -->
+  <div class="scr" id="s7"><div class="card" style="text-align:center">
+    <div class="spin"></div>
+    <h2 class="h sm">Building your decision plan…</h2>
+    <div class="steps" style="text-align:left">
+      <div class="st" id="b1"><i>1</i>Reviewing the decisions you already make</div>
+      <div class="st" id="b2"><i>2</i>Finding the ones you’ve been putting off</div>
+      <div class="st" id="b3"><i>3</i>Ranking what matters most right now</div>
+      <div class="st" id="b4"><i>4</i>Lining up vetted partners for each one</div>
+    </div>
+  </div></div>
+
+  <!-- S8 PLAN + BONUS -->
+  <div class="scr" id="s8"><div class="card">
+    <p class="eb">Your decision plan</p>
+    <h2 class="h sm" id="planHead">Here’s where to start.</h2>
+    <p class="sub" id="planSub">We put these in order based on what you told us.</p>
+    <div class="plan" id="planList"></div>
+    <div class="bonus"><div><small>Welcome bonus</small><span class="serif">+25</span> <span style="font-size:14px">Align Credits</span></div><span style="font-size:28px">🎉</span></div>
+    <button class="btn btn-g" onclick="enterDash()">Claim my credits &amp; open my dashboard →</button>
+  </div></div>
+ </div>
+</div>
+
+<!-- =================== DASHBOARD =================== -->
+<div id="dash">
+  <nav class="nav"><div class="in">
+    <span class="logo">Asset<span>Align</span></span>
+    <div class="links"><a class="on" href="#" onclick="return false">Dashboard</a><a href="#mktPanel">Marketplace</a><a href="#lifePanel">My Financial Life</a></div>
+    <button class="cpill" id="cpill" onclick="scrollToEl('credPanel')"><span>⭐</span><span id="cpillN">0</span> credits</button>
+    <span class="av" id="avatar">J</span>
+  </div></nav>
+
+  <div class="main">
+    <div class="greet">
+      <div><p class="engine">Your financial decision engine</p><h1 id="hello">Welcome, Jordan</h1><p id="helloSub">Here’s the decision that matters most right now.</p></div>
+      <div class="prog" id="progWrap"><span id="progTxt">0 of 8 decisions</span><span class="t"><i id="progBar"></i></span></div>
+    </div>
+
+    <div class="grid">
+      <div class="col">
+        <div class="panel next" id="nextPanel"></div>
+
+        <div class="panel" id="decPanel">
+          <div class="ph"><h2>Your decisions</h2><small>Tap any to act on it</small></div>
+          <p class="glab">Already making</p><div class="dlist" id="dAlready"></div>
+          <p class="glab">Should be making</p><div class="dlist" id="dShould"></div>
+        </div>
+
+        <div class="panel" id="mktPanel">
+          <div class="ph"><h2>Marketplace</h2><small>Vetted partners, an overall pick for each</small></div>
+          <div class="mkt" id="mkt"></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="panel" id="credPanel">
+          <div class="ph"><h2>Align Credits</h2><small>1 credit = $1</small></div>
+          <div class="cbal"><span id="balN">0</span> <small>credits · available now</small></div>
+          <div class="proj">
+            <p>Invested, your credits could grow to</p>
+            <div class="serif" id="projN">$0</div>
+            <p id="projSub">in 25 years at your current pace</p>
+            <div class="tog"><button class="on" id="tA" onclick="setProj(false)">Decisions only</button><button id="tB" onclick="setProj(true)">+ with an advisor</button></div>
+          </div>
+          <div class="cw"><div><b>Mortgage</b>pay it down</div><div><b>Insurance</b>premiums</div><div><b>Estate</b>will &amp; trust</div></div>
+          <p class="glab" style="margin-top:14px">History</p>
+          <div class="hist" id="hist"></div>
+        </div>
+
+        <div class="panel" id="lifePanel">
+          <div class="ph"><h2>My Financial Life</h2><small>No logins shared</small></div>
+          <div class="tiles" id="tiles"></div>
+        </div>
+
+        <div class="panel" id="advPanel">
+          <div class="ph"><h2>Financial planning</h2><small>Optional</small></div>
+          <div class="adv"><span class="ph2"></span><div><b>A vetted, independent advisor</b><small>CFP® · fiduciary · clean record · matched to you</small></div></div>
+          <p style="font-size:14px;color:var(--muted);margin-top:12px">A free plan, no obligation. If you choose to keep working together, the relationship earns you credits every year.</p>
+          <button class="btn btn-p" style="margin-top:14px" onclick="openAct('plan')">See my match <span class="earn" style="margin-left:6px">+25</span></button>
+          <button class="btn btn-t" onclick="toast('No problem. Every other decision and reward still works.')">Not right now</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="disc">Prototype with illustrative data. AssetAlign is a voluntary program offered and administered by AssetAlign, not your employer. ABTW Corporation, doing business as AssetAlign, is registered as an investment adviser with the Commonwealth of Massachusetts; registration does not imply a certain level of skill or training. Align Credits are earned for completing actions such as requoting or reviewing, not for purchasing any product. Partners and advisors are independent. Growth projections are hypothetical; actual results will vary.</p>
+    <p style="margin-top:14px"><button class="btn btn-o" style="width:auto;padding:10px 16px" onclick="restart()">↺ Restart prototype</button> <button class="btn btn-o" style="width:auto;padding:10px 16px" onclick="startTour()">Replay the tour</button></p>
+  </div>
+</div>
+
+<!-- modal -->
+<div class="mb" id="mb" onclick="if(event.target===this)closeM()"><div class="md" id="md"></div></div>
+<div class="toast" id="toast"></div>
+<!-- tutorial -->
+<div class="tut-dim" id="tutDim"></div><div class="tut-ring" id="tutRing"></div>
+<div class="tut" id="tut" role="dialog" aria-live="polite"><div class="dots" id="tutDots"></div><h4 id="tutH"></h4><p id="tutP"></p><div class="row"><button class="sk" onclick="endTour()">Skip tour</button><button class="nx" id="tutNx" onclick="tourNext()">Next →</button></div></div>
+
+<script>
+/* ---------------- data ---------------- */
+var D={
+  mortgage:{grp:'a',ic:'🏠',n:'Mortgage or rent',d:'Buying, refinancing or renting',act:'Compare your mortgage rate to today’s',why:'Rates move. A two-minute check tells you if a refinance is worth a look.',earn:5,cta:'Check my rate',partner:'Vetted loan officers'},
+  car:{grp:'a',ic:'🚗',n:'Car insurance',d:'Renewing every 6–12 months',act:'Requote your car insurance',why:'Most people just auto-renew. Comparing carriers takes two minutes.',earn:10,cta:'Requote now',partner:'Compare 100+ carriers'},
+  home:{grp:'a',ic:'🛡️',n:'Home or renters insurance',d:'Watching your rate every renewal',act:'Check your home insurance rate',why:'We’ll watch for rate increases filed in your state so you’re never surprised.',earn:5,cta:'Check my rate',partner:'Rate Watch'},
+  life:{grp:'a',ic:'❤️',n:'Life insurance',d:'Making sure your family is covered',act:'See if your life coverage still fits',why:'Coverage bought years ago often doesn’t match your life today.',earn:5,cta:'Review my coverage',partner:'Term life quotes'},
+  disability:{grp:'s',ic:'💼',n:'Disability insurance',d:'Protecting your paycheck',act:'Check your disability coverage',why:'Your paycheck pays for everything else. Most people never check what happens if it stops.',earn:5,cta:'Check my coverage',partner:'Coverage review'},
+  tax:{grp:'s',ic:'🧾',n:'Tax prep',d:'Getting it right, not just done',act:'Line up your tax prep',why:'A vetted preparer can catch what software misses.',earn:5,cta:'Find a preparer',partner:'Vetted CPAs'},
+  plan:{grp:'s',ic:'📈',n:'Financial plan',d:'A real plan for what’s next',act:'Get a free financial plan',why:'A vetted advisor ties every decision together. Optional, free, and it earns credits every year if you keep working together.',earn:25,cta:'See my match',partner:'Vetted advisors'},
+  estate:{grp:'s',ic:'📜',n:'Will & beneficiaries',d:'The basics, in place',act:'Review your beneficiaries',why:'Beneficiary forms override your will. Five minutes keeps your money going where you intend.',earn:5,cta:'Start review',partner:'Will & trust package'}
+};
+var KEYS=Object.keys(D);
+var S;
+function fresh(){var q=new URLSearchParams(location.search);return{
+  name:(q.get('name')||'Jordan Rivera').slice(0,40),employer:(q.get('employer')||q.get('co')||'').slice(0,50),
+  dob:'March 14, 1988',zip:'02116',years:'4 years',retire:'Enrolled · 401(k)',
+  have:{car:true,home:true},did:{},ans:{},credits:0,hist:[],done:{},withAdv:false,step:1};}
+S=fresh();
+function first(){return S.name.split(' ')[0]}
+function $(id){return document.getElementById(id)}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US')}
+
+/* ---------------- onboarding nav ---------------- */
+var LABELS=['Welcome','Your info','Your decisions','Your decisions','Quick questions','Your rewards','Your plan','Your plan'];
+function renderBar(){var h='';for(var i=1;i<=8;i++)h+='<i class="'+(i<=S.step?'on':'')+'"></i>';$('bar').innerHTML=h;$('blabel').textContent='Step '+S.step+' of 8 · '+LABELS[S.step-1];$('backBtn').hidden=S.step===1||S.step>=7;}
+function go(n){
+  S.step=n;document.querySelectorAll('.scr').forEach(function(s){s.classList.toggle('on',s.id==='s'+n)});renderBar();scrollTo(0,0);
+  if(n===2)renderFields();if(n===3)renderPick('a');if(n===4)renderPick('s');if(n===5)$('qRenew').style.display=S.have.car?'':'none';
+  if(n===6){var v=+S.ans.invested||150000;$('cAum').value=Math.round(1000*Math.log(v/10000)/Math.log(300));calcOb();}
+  if(n===7)build();if(n===8)renderPlan();
+}
+function back(){if(S.step>1)go(S.step-1)}
+
+/* S2 */
+var FIELDS=[['name','Full name'],['dob','Date of birth'],['zip','ZIP code'],['employer','Employer'],['years','Time at company'],['retire','Retirement plan']];
+var editing=false;
+function renderFields(){$('fields').innerHTML=FIELDS.map(function(f){var v=f[0]==='employer'?(S.employer||'Meridian Industries'):S[f[0]];return '<div class="field"><label>'+f[1]+'</label>'+(editing&&f[0]!=='employer'&&f[0]!=='retire'?'<input data-k="'+f[0]+'" value="'+String(v).replace(/"/g,'&quot;')+'">':'<span class="v">'+v+'</span>')+'</div>'}).join('');
+  $('okBtn').textContent=editing?'Save & continue →':'Looks right →';$('editBtn').style.display=editing?'none':'';}
+function editFields(){editing=true;renderFields();}
+$('okBtn').addEventListener('click',function(){if(editing){document.querySelectorAll('#fields input').forEach(function(i){if(i.value.trim())S[i.dataset.k]=i.value.trim()});editing=false;}},true);
+
+/* S3/S4 */
+function renderPick(g){
+  var el=$(g==='a'?'gAlready':'gShould'),map=g==='a'?S.have:S.did;
+  el.innerHTML=KEYS.filter(function(k){return D[k].grp===g}).map(function(k){return '<button class="dc '+(g==='s'?'should ':'')+(map[k]?'sel':'')+'" data-k="'+k+'" aria-pressed="'+!!map[k]+'"><span class="ck">✓</span><span class="ic">'+D[k].ic+'</span><b>'+D[k].n+'</b><small>'+D[k].d+'</small></button>'}).join('');
+  el.querySelectorAll('.dc').forEach(function(b){b.onclick=function(){var k=b.dataset.k;map[k]=!map[k];b.classList.toggle('sel',map[k]);b.setAttribute('aria-pressed',map[k]);pickNote(g)}});pickNote(g);
+}
+function pickNote(g){
+  if(g==='a'){var n=KEYS.filter(function(k){return D[k].grp==='a'&&S.have[k]}).length;
+    $('nAlready').innerHTML=n?'That’s <b>'+n+' decision'+(n>1?'s':'')+'</b> you’re already making. From now on, making '+(n>1?'them':'it')+' here earns you credits.':'Not a problem. Tap any that apply.';}
+  else{var open=KEYS.filter(function(k){return D[k].grp==='s'&&!S.did[k]}).length;
+    $('nShould').innerHTML=open?'<b>'+open+' left</b> to take care of. We’ll make each one simple, and reward you for it.':'Impressive. All four done. We’ll help you keep them current.';}
+}
+
+/* S5 chips */
+document.querySelectorAll('[data-q]').forEach(function(g){g.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){g.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');S.ans[g.dataset.q]=c.dataset.v;}})});
+
+/* ---------------- credit math ---------------- */
+var REL=0.0009375,G=0.07,CR=0.08,ACT=100;
+function project(aum,yrs,adv,start){var a=aum,b=start||0;for(var y=1;y<=yrs;y++){a*=1+G;b=b*(1+CR)+ACT+(adv?a*REL:0);}return b}
+function aumFromSlider(v){var x=10000*Math.pow(300,v/1000);return x>=1e6?Math.round(x/50000)*50000:x>=1e5?Math.round(x/10000)*10000:Math.round(x/1000)*1000}
+function calcOb(){var A=aumFromSlider(+$('cAum').value),N=+$('cYrs').value;var a=project(A,N,false),b=project(A,N,true);
+  $('cAumV').textContent=money(A);$('cYrsV').textContent=N+' years';$('cA').textContent=money(a);$('cB').textContent=money(b);
+  $('cAb').style.width=(a/b*100)+'%';$('cBb').style.width='100%';$('cDiff').textContent='+'+money(b-a);S.calcAum=A;}
+$('cAum').oninput=calcOb;$('cYrs').oninput=calcOb;
+
+/* S7 */
+function build(){[1,2,3,4].forEach(function(i){$('b'+i).classList.remove('done')});[1,2,3,4].forEach(function(i){setTimeout(function(){$('b'+i).classList.add('done')},450*i)});setTimeout(function(){go(8)},2300);}
+
+/* ranking */
+function ranked(){
+  var sc={};KEYS.forEach(function(k){
+    var d=D[k],s=0;
+    if(d.grp==='a'){if(!S.have[k])return;s=40;}else{if(S.did[k])return;s=30;}
+    if(k==='car'){s+=S.ans.renew==='soon'?40:S.ans.renew==='mid'?20:10;}
+    if(k==='estate'&&(S.ans.household==='kids'||S.ans.goal==='family'))s+=35;
+    if(k==='life'&&(S.ans.household==='kids'||S.ans.goal==='family'))s+=25;
+    if(k==='mortgage'&&S.ans.goal==='home')s+=30;
+    if(k==='plan'){s+=(+S.ans.invested>=150000?20:5)+(S.ans.goal==='retire'||S.ans.goal==='grow'?25:0);}
+    if(k==='disability'&&S.ans.household&&S.ans.household!=='single')s+=10;
+    if(k==='tax')s-=5;
+    sc[k]=s;});
+  return Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]});
+}
+function renderPlan(){
+  var r=ranked().slice(0,4);
+  $('planHead').textContent=first()+', here’s where to start.';
+  $('planList').innerHTML=r.map(function(k,i){return '<div class="pi '+(i===0?'first':'')+'"><span class="num">'+(i+1)+'</span><div><b>'+D[k].act+'</b><small>'+D[k].partner+'</small></div><span class="earn">+'+D[k].earn+'</span></div>'}).join('')||'<p class="sub">You’re ahead of most people. We’ll keep your decisions current.</p>';
+}
+
+/* ---------------- dashboard ---------------- */
+function enterDash(){
+  if(!S.hist.length)addCredits(25,'Welcome bonus',true);
+  $('ob').style.display='none';$('dash').style.display='block';scrollTo(0,0);
+  $('hello').textContent='Welcome, '+first();$('avatar').textContent=first()[0];
+  renderDash();setTimeout(startTour,600);
+}
+function decState(k){if(S.done[k])return 'done';if(D[k].grp==='s'&&S.did[k])return 'had';return 'open'}
+function renderDash(){
+  var r=ranked().filter(function(k){return !S.done[k]});var k=r[0];
+  if(k){var d=D[k];$('nextPanel').innerHTML='<span class="tag">Your next decision</span><h3>'+d.act+'</h3><p>'+d.why+'</p><div class="acts"><button class="btn btn-g" onclick="openAct(\''+k+'\')">'+d.cta+' →</button><span class="earn">+'+d.earn+' credits</span></div><p class="why">Ranked first based on what you told us'+(k==='car'&&S.ans.renew==='soon'?' · renews within 3 months':'')+'.</p>';}
+  else $('nextPanel').innerHTML='<span class="tag">All caught up</span><h3>You’ve made every decision on your list.</h3><p>We’ll let you know when something needs another look, like a renewal or a rate change.</p>';
+  function tile(k){var st=decState(k),d=D[k];var lab=st==='done'?'✓ Done · +'+d.earn:st==='had'?'✓ Already done':S.have[k]===false&&d.grp==='a'?'Add it · +'+d.earn:'Earn +'+d.earn;return '<button class="dt '+(st!=='open'?'isdone':'')+'" onclick="openAct(\''+k+'\')"><span class="ic">'+d.ic+'</span><b>'+d.n+'</b><span class="s '+(st!=='open'?'done':'go')+'">'+lab+'</span></button>'}
+  $('dAlready').innerHTML=KEYS.filter(function(k){return D[k].grp==='a'}).map(tile).join('');
+  $('dShould').innerHTML=KEYS.filter(function(k){return D[k].grp==='s'}).map(tile).join('');
+  var n=KEYS.filter(function(k){return decState(k)!=='open'}).length;$('progTxt').textContent=n+' of 8 decisions handled';$('progBar').style.width=(n/8*100)+'%';
+  var picks=['car','mortgage','life','estate','tax','plan'];
+  $('mkt').innerHTML=picks.map(function(k,i){var d=D[k];return '<button class="mc '+(k===r[0]?'pick':'')+'" onclick="openAct(\''+k+'\')"><span class="cat">'+d.n+(k===r[0]?' · Overall pick':'')+'</span><b>'+d.partner+'</b><small>'+(k==='estate'?'Use your credits toward it':'Earn credits for shopping, not buying')+'</small><span class="earn">'+(k==='estate'?'Use credits':'+'+d.earn)+'</span></button>'}).join('');
+  var tl=[['My Bank','Checking & savings'],['My 401(k)',S.employer||'Meridian Industries'],[S.have.mortgage?'My Mortgage':'My Rent','Rate '+(S.done.mortgage?'checked ✓':'not checked')],[S.have.car?'My Car Insurance':'Car insurance',S.have.car?(S.done.car?'Requoted ✓':'Renewal '+({soon:'soon',mid:'in 3–6 mo',later:'later'}[S.ans.renew]||'date unknown')):'Not added']];
+  $('tiles').innerHTML=tl.map(function(t){return '<div class="tile"><b>'+t[0]+'</b>'+t[1]+'</div>'}).join('')+'<div class="tile"><b>My Vault</b>Will, policies, documents</div><button class="tile add" onclick="toast(\'In the live product you can add any account here. We never ask for logins.\')">+ Add</button>';
+  renderCredits();
+}
+function renderCredits(){
+  $('cpillN').textContent=S.credits;$('balN').textContent=S.credits;
+  var aum=S.calcAum||(+S.ans.invested)||150000;var p=project(aum,25,S.withAdv,S.credits);
+  $('projN').textContent=money(p);$('projSub').textContent='in 25 years'+(S.withAdv?', with an advisor on '+money(aum):' from everyday decisions');
+  $('tA').classList.toggle('on',!S.withAdv);$('tB').classList.toggle('on',S.withAdv);
+  $('hist').innerHTML=S.hist.slice().reverse().map(function(h){return '<div><span>'+h[0]+'</span><b>+'+h[1]+'</b></div>'}).join('');
+}
+function setProj(v){S.withAdv=v;renderCredits()}
+function addCredits(n,label,silent){S.credits+=n;S.hist.push([label,n]);if(silent)return;renderCredits();var p=$('cpill');p.classList.add('pop');setTimeout(function(){p.classList.remove('pop')},300);var r=p.getBoundingClientRect(),f=document.createElement('div');f.className='fly';f.textContent='+'+n;f.style.left=(r.left+r.width/2-14)+'px';f.style.top=(r.bottom+4)+'px';document.body.appendChild(f);setTimeout(function(){f.remove()},1200);}
+
+/* actions */
+var FORMS={
+  car:'<label>Current carrier</label><select><option>GEICO</option><option>Progressive</option><option>State Farm</option><option>Allstate</option><option>Other</option></select><label>About what you pay a month</label><input type="text" value="$148">',
+  mortgage:'<label>Your current rate</label><input type="text" value="6.9%"><label>Years left on the loan</label><select><option>25+</option><option>15–25</option><option>Under 15</option></select>',
+  home:'<label>Home or renters?</label><select><option>Homeowners</option><option>Renters</option></select><label>Renewal month</label><select><option>January</option><option>April</option><option>July</option><option>October</option></select>',
+  life:'<label>Coverage you have today</label><select><option>Through work only</option><option>Work + my own policy</option><option>None</option></select>',
+  disability:'<div class="chk"><input type="checkbox" checked><span>Short-term disability through work</span></div><div class="chk"><input type="checkbox"><span>Long-term disability through work</span></div><div class="chk"><input type="checkbox"><span>My own policy</span></div>',
+  tax:'<label>How do you file today?</label><select><option>Software on my own</option><option>A preparer</option><option>Not sure</option></select>',
+  estate:'<div class="chk"><input type="checkbox"><span>My 401(k) beneficiary is up to date</span></div><div class="chk"><input type="checkbox"><span>My life insurance beneficiary is up to date</span></div><div class="chk"><input type="checkbox"><span>I have a will</span></div><div class="chk"><input type="checkbox"><span>I know where my documents are</span></div>',
+  plan:'<div class="adv" style="margin-top:6px"><span class="ph2"></span><div><b>Your matched advisor</b><small>CFP® · fiduciary · works with people like you</small></div></div><label>Pick a time for a free intro call</label><select><option>Tue 10:00 AM</option><option>Wed 1:30 PM</option><option>Thu 4:00 PM</option></select>'
+};
+var DONE_MSG={car:'Your info goes to our insurance partner, who compares carriers for you.',mortgage:'A vetted loan officer will send a no-pressure rate comparison.',home:'Rate Watch is on. We’ll flag any rate increase filed in your state.',life:'We’ll show term quotes that fit your life today.',disability:'We’ll flag any gap in your coverage.',tax:'We’ll introduce you to a vetted preparer.',estate:'Nice. Anything unchecked is now on your list.',plan:'Your intro call is requested. No obligation.'};
+var cur;
+function openAct(k){
+  cur=k;var d=D[k],st=decState(k);
+  if(st!=='open'){$('md').innerHTML='<button class="x" onclick="closeM()" aria-label="Close">×</button><p class="eb">'+d.n+'</p><h3 class="h sm">'+(st==='done'?'Done. We’ll remind you next time.':'You told us this one’s done.')+'</h3><p class="sub">'+(st==='done'?'We’ll let you know when it’s worth another look.':'We’ll check in when it’s time to review it.')+'</p><button class="btn btn-p" onclick="closeM()">Got it</button>';openM();return;}
+  $('md').innerHTML='<button class="x" onclick="closeM()" aria-label="Close">×</button><p class="eb">'+d.n+' · earn +'+d.earn+'</p><h3 class="h sm">'+d.act+'</h3><p class="sub">'+d.why+'</p>'+FORMS[k]+'<p class="demo">Prototype: in the live product this connects to '+d.partner.toLowerCase()+'. No real data is sent.</p><button class="btn btn-g" onclick="complete()">'+d.cta+' · +'+d.earn+' credits</button><button class="btn btn-t" onclick="closeM()">Maybe later</button>';
+  openM();
+}
+function complete(){var k=cur,d=D[k];S.done[k]=true;$('md').innerHTML='<div class="ok"><div class="serif">+'+d.earn+'</div><h3 class="h sm" style="margin-top:6px">Credits earned. Invested.</h3><p class="sub">'+DONE_MSG[k]+'</p><button class="btn btn-p" onclick="closeM()">Back to my dashboard</button></div>';addCredits(d.earn,d.act);renderDash();}
+function openM(){$('mb').classList.add('on')}
+function closeM(){$('mb').classList.remove('on')}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},3200)}
+function scrollToEl(id){var e=$(id);scrollTo({top:e.getBoundingClientRect().top+scrollY-74,behavior:'smooth'})}
+
+/* ---------------- tutorial ---------------- */
+var TOUR=[
+  ['cpill','Your Align Credits','Your 25-credit welcome bonus is already here. Every credit is worth $1, and it’s available the moment you earn it.'],
+  ['nextPanel','Your next decision','This is the decision engine at work. We rank what matters most for you right now and put it front and center.'],
+  ['decPanel','Every decision, in one place','The ones you already make and the ones you should. Each one earns credits when you handle it here.'],
+  ['credPanel','Your credits are invested','This is the difference. Your credits grow over time. Flip to “with an advisor” to see what a planning relationship adds.'],
+  ['mktPanel','Vetted partners for every decision','An overall pick in each category. You earn for shopping and reviewing, never for buying.'],
+  ['lifePanel','My Financial Life','Keep track of where your accounts and policies live, and store key documents in your Vault. We never ask for your logins.'],
+  ['advPanel','An advisor, when you want one','A free financial plan is one of your decisions, not a requirement. Skip it anytime and keep using everything else.'],
+  ['nextPanel','You’re all set','Start with your first decision. It takes about two minutes, and your credits start growing right away.']
+];
+var ti=0;
+function startTour(){ti=0;$('tutDim').style.display='block';$('tutRing').style.display='block';$('tut').style.display='block';showStep();}
+function endTour(){['tutDim','tutRing','tut'].forEach(function(i){$(i).style.display='none'});}
+function tourNext(){ti++;if(ti>=TOUR.length){endTour();return;}showStep();}
+function showStep(){
+  var s=TOUR[ti],el=$(s[0]);
+  $('tutDots').innerHTML=TOUR.map(function(_,i){return '<i class="'+(i===ti?'on':'')+'"></i>'}).join('');
+  $('tutH').textContent=s[1];$('tutP').textContent=s[2];$('tutNx').textContent=ti===TOUR.length-1?'Make my first decision →':'Next →';
+  var fixed=s[0]==='cpill';
+  if(!fixed){var r0=el.getBoundingClientRect();var target=r0.top+scrollY-90;if(r0.top<70||r0.bottom>innerHeight-220)scrollTo({top:Math.max(0,target),behavior:'auto'});}
+  requestAnimationFrame(function(){place(el)});
+}
+function place(el){
+  var r=el.getBoundingClientRect(),pad=6,ring=$('tutRing'),card=$('tut');
+  var h=Math.min(r.height+pad*2,innerHeight-110);
+  ring.style.left=(r.left-pad)+'px';ring.style.top=(r.top-pad)+'px';ring.style.width=(r.width+pad*2)+'px';ring.style.height=h+'px';
+  ring.style.borderRadius=el.id==='cpill'?'999px':'22px';
+  var cw=card.offsetWidth,ch=card.offsetHeight,top,left;
+  if(innerWidth<700){left=(innerWidth-cw)/2;top=innerHeight-ch-14;if(r.top-pad+h>top-8&&r.top>ch+30)top=Math.max(64,r.top-ch-18);}
+  else{top=r.top+h+14;left=Math.min(Math.max(12,r.left),innerWidth-cw-12);if(top+ch>innerHeight-10){top=Math.max(70,r.top-ch-18);if(top+ch>r.top-pad){left=r.right+18;top=Math.max(70,r.top);if(left+cw>innerWidth-10){left=r.left-cw-18;}}}}
+  card.style.top=top+'px';card.style.left=Math.max(10,left)+'px';
+}
+addEventListener('resize',function(){if($('tut').style.display==='block')place($(TOUR[ti][0]))});
+addEventListener('scroll',function(){if($('tut').style.display==='block')place($(TOUR[ti][0]))},{passive:true});
+$('tutNx').addEventListener('click',function(){if(ti===TOUR.length-1){var r=ranked().filter(function(k){return !S.done[k]});if(r[0])setTimeout(function(){openAct(r[0])},50);}},true);
+
+function restart(){S=fresh();editing=false;$('dash').style.display='none';$('ob').style.display='block';go(1);}
+
+/* init */
+if(S.employer)$('availTxt').textContent='Now available to '+S.employer+' team members';
+renderBar();
+</script>
+</body>
+</html>
